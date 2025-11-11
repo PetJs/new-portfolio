@@ -1,11 +1,14 @@
+import { RouterProvider } from 'react-router-dom'
+import { Suspense } from 'react'
 import './App.css'
+import router from './routes'
 
 function App() {
 
   return (
-    <>
-     <h2 className='text-6xl text-red-400 font-extrabold w-full mx-auto flex text-center place-items-center justify-center'>Hi FELIXXXX</h2>
-    </>
+    <Suspense fallback={null}>
+      <RouterProvider router={router}  />
+    </Suspense>
   )
 }
 
