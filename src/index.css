@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme{
+  --color-bgPrimary: oklch(0.17 0.003 264);
+  --color-textPrimary: oklch(0.98 0.01 275);
+}
+
+.corner-borders {
+  position: relative;
+}
+
+.corner-borders::before,
+.corner-borders::after {
+  content: "";
+  position: absolute;
+  width: 15px; /* length of corner arms */
+  height: 15px;
+  border-color: oklch(0.98 0.01 275);
+  border-style: solid;
+}
+
+/* Top-left */
+.corner-borders::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+/* Bottom-right */
+.corner-borders::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Now we add two extra corners using nested pseudo-elements */
+.corner-borders span::before,
+.corner-borders span::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: oklch(0.98 0.01 275);
+  border-style: solid;
+}
+
+/* Top-right */
+.corner-borders span::before {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+/* Bottom-left */
+.corner-borders span::after {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
